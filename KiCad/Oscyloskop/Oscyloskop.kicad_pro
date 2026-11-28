@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 0.8,
-          "height": 1.27,
-          "width": 2.54
+          "drill": 3.2,
+          "height": 3.2,
+          "width": 3.2
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -60,17 +60,56 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
-          "min_island_area": 10.0,
+          "min_clearance": 0.3,
+          "min_island_area": 0.0013161349,
           "min_thickness": 0.25,
-          "pad_connection": 1,
+          "pad_connection": 3,
           "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
       },
-      "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
+      "drc_exclusions": [
+        [
+          "starved_thermal|93250000|93650000|8996cb1b-a0ac-4b69-94c0-2858e90b5e4e|f73761bc-2b82-4e5b-b7b8-ecb8d6d625c2|B.Cu",
+          "Not important (3 on other side)"
+        ],
+        [
+          "starved_thermal|95790000|106350000|8996cb1b-a0ac-4b69-94c0-2858e90b5e4e|5820af3a-8fe9-4252-976f-251d9a3f7c07|F.Cu",
+          "Not important (3 on other side)"
+        ],
+        [
+          "unconnected_items|168745000|126025000|F.Cu|4|f97acf14-dd5d-4dac-9670-a85ae41adfd1|58263718-1615-484a-be83-a66802012e55",
+          "Button"
+        ],
+        [
+          "unconnected_items|168750000|118980000|F.Cu|4|fdf95e19-6fa9-45a4-a5f7-bad2332fab97|11b62a4f-a021-4036-9418-4cd9d23b97ab",
+          "Button"
+        ],
+        [
+          "unconnected_items|187020000|104750000|F.Cu|4|68765770-fba4-49a7-8ca8-d0dbda72547b|ee84d740-2b8e-4d32-a889-5e52a0d09fe1",
+          "Button"
+        ],
+        [
+          "unconnected_items|187020000|77750000|F.Cu|4|93240d1b-b454-4ac2-a48d-79869f17a301|116fd34b-f330-4132-926f-e47cb0cd357c",
+          "Button"
+        ],
+        [
+          "unconnected_items|187020000|86750000|F.Cu|4|de2f9ed5-039e-4185-9441-98cf339f23ea|88e8d10a-c14a-42fa-a9a0-80af9554aef0",
+          "Button"
+        ],
+        [
+          "unconnected_items|194980000|95750000|F.Cu|4|33883197-7225-4438-b8b3-540de60fb33e|281a09ad-004e-4d5f-92db-98891c22077a",
+          "Button"
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -205,8 +244,10 @@
       ],
       "track_widths": [
         0.0,
+        0.2,
         0.25,
         0.3,
+        0.4,
         0.5,
         0.8
       ],
@@ -534,7 +575,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.25,
+        "clearance": 0.2,
         "diff_pair_gap": 0.25,
         "diff_pair_width": 0.2,
         "line_style": 0,

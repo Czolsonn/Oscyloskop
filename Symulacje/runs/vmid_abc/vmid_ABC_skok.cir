@@ -1,0 +1,16 @@
+* VMID: skok obciazenia 3 mA A/B/C
+.include "C:\Users\polus\OneDrive\Pulpit\Projekty\Oscyloskop\Symulacje\sboc018c\OPA354-PSpiceFiles\SCHEMATIC1\TransientSimulation\OPA354.lib"
+.step param v list 1 2 3
+.param c19=if(v==1,1e-18,10u) c29=if(v==1,1e-18,100n) r33=if(v==3,1,1u)
+V5 vp 0 5
+Vin inp 0 1.625
+X1 inp inm vp 0 out OPA354
+R33 out n19 {r33}
+C19 n19 0 {c19}
+C29 out 0 {c29}
+.options noopiter gminsteps=0 abstol=1e-10 reltol=0.003 vntol=1e-5
+.nodeset V(out)=1.625 V(inm)=1.625 V(n19)=1.625
+Vt inm out 0
+Iload out 0 PULSE(0 3m 5u 10n 10n 5u 20u)
+.tran 0 15u 0 2n
+.end

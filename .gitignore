@@ -44,3 +44,18 @@ fp-info-cache
 Firmware/**/Debug/
 Firmware/**/Release/
 *.launch
+
+# Wyniki symulacji LTspice (odtwarzalne z .asc)
+*.raw
+*.log
+
+# Kopie zapasowe ze skryptów (KiCad itp.)
+*.bak_*
+
+# Tekst pracy i prezentacje - nie publikować przed złożeniem pracy (JSA)
+/POLUSHubert-*.pdf
+Dokumentacja/Opis_oprogramowania.pdf
+KiCad/Oscyloskop/Prezentacje/
+
+# Pliki tymczasowe draw.io
+*.bkp

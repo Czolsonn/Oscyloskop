@@ -12,7 +12,7 @@
 #include <stdint.h>
 
 #define AFE_NG     4
-#define VREF_MV    3300        /* VREF+ = VDDA Nucleo. Na płytce zmierzyć (CN10 pin 7) i wpisać, potem kalibracja C4 */
+#define VREF_MV    3250        /* VREF+ Nucleo = 3,25 V z TL1431 (UM2505 6.6.3, SB14 rozwarte), CN10 pin 7 */
 
 extern const float afe_gain_in2adc[AFE_NG];   /* wzmocnienie wejście BNC -> pin ADC (dzielnik x PGA) */
 extern const char *const afe_gain_name[AFE_NG];  /* "1", "2", "5", "10" */
@@ -23,6 +23,7 @@ void afe_set_dc(int ch, int dc);    /* od razu na GPIO */
 int  afe_gain(int ch);
 int  afe_dc(int ch);
 int  afe_pending(void);             /* 1 = nowe wzmocnienie czeka na wysłanie */
+uint8_t afe_byte(void);             /* ostatni bajt wysłany do 74HC595 (diagnostyka) */
 void afe_flush(void);               /* wysyła bajt do 74HC595 - TYLKO gdy SPI wolne (!gfx_busy()) */
 
 #endif

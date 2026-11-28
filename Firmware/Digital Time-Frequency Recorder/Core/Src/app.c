@@ -23,6 +23,7 @@
 #include "acq.h"
 #include "afe.h"
 #include "calib.h"
+#include "fft.h"
 #include "gfx.h"
 #include "lcd.h"
 #include "link.h"
@@ -78,6 +79,10 @@ typedef struct {
     int16_t hpos;                         /* chwila wyzwolenia względem środka ekranu [px] */
     int8_t  meas;                         /* kanał pomiarów, -1 = wył. */
     uint8_t cal1k;                        /* 1 = 1 kHz na J13 */
+    uint8_t view;                         /* 0 = przebieg czasowy, 1 = FFT (kanał aktywny) */
+    uint8_t fwin;                         /* okno FFT: WIN_HANN / WIN_RECT / WIN_FLAT */
+    uint8_t fdb;                          /* dB/dz: 0 = 5, 1 = 10, 2 = 20 */
+    int8_t  fref;                         /* poziom górnej krawędzi ekranu FFT [dBV] */
     chs_t   ch[NCH];
 } settings_t;
 
@@ -93,6 +98,7 @@ static uint16_t vmin[NCH], vmax[NCH], lvl_code;
 static uint32_t f_mHz;
 static float    spx = 1.0f;               /* próbek na piksel przy bieżącej T/dz */
 static uint8_t  menu_open, menu_sel;
+static const uint8_t fdb_tab[3] = { 5, 10, 20 };   /* FFT: dB na działkę */
 
 /* Bateria 2S Li-ion: V_BAT -> R36 100k / R37 33k -> PC0;  V_BAT = V_PC0 * 133 / 33 */
 #define VBAT_DIV   (133.0f / 33.0f)
@@ -114,6 +120,7 @@ static void defaults(void)
 {
     memset(&S, 0, sizeof S);
     S.run = 1; S.mode = MODE_AUTO; S.tb = TB_DEF; S.ovs = 1; S.scale_in = 1; S.meas = -1; S.cal1k = 1;
+    S.fdb = 1; S.fref = 20;
     for (int c = 0; c < NCH; c++) {
         S.ch[c].on = (c < 2);             /* na płytce są CH1 i CH2; CH3/CH4 domyślnie wyłączone */
         S.ch[c].vdiv = VDIV_IN;
@@ -226,7 +233,7 @@ static void apply_timebase(void)
     int cfg = 0;
     while (cfg < ACQ_NCFG - 1 && (float)acq_cfg_fs(cfg) * t / (float)DIV_X > SPX_MAX) cfg++;
     float s = (float)acq_cfg_fs(cfg) * t / (float)DIV_X;
-    int n = (cfg == 0) ? ACQ_NMAX : (int)(600.0f * s) + 16;          /* 2 ekrany + zapas */
+    int n = (cfg == 0 || S.view) ? ACQ_NMAX : (int)(600.0f * s) + 16;   /* 2 ekrany + zapas; FFT: 4096 */
     if (n < 1200) n = 1200;
     acq_configure(cfg, S.ovs, n);
     spx = (float)acq_fs_hz() * t / (float)DIV_X;
@@ -234,7 +241,8 @@ static void apply_timebase(void)
 
 /* ---------------------------------------------------------------- menu */
 
-enum { MI_PROBE = 0, MI_COUP = 4, MI_MEAS = 8, MI_TSRC, MI_EDGE, MI_OVS, MI_CAL1K, MI_SCALE, MI_CALZ, MI_EXIT, MI_N };
+enum { MI_PROBE = 0, MI_COUP = 4, MI_MEAS = 8, MI_VIEW, MI_FWIN, MI_TSRC, MI_EDGE, MI_OVS, MI_CAL1K, MI_SCALE,
+       MI_CALZ, MI_EXIT, MI_N };
 
 static void menu_build(void)
 {
@@ -256,6 +264,10 @@ static void menu_build(void)
             int c = i - MI_COUP;
             snprintf(t, OV_CHARS + 1, "Sprzez. CH%d:   %s", c + 1, afe_dc(c) ? "DC" : "AC");
             o->fg[i] = ch_color[c];
+        } else if (i == MI_VIEW) {
+            snprintf(t, OV_CHARS + 1, "Widok:         %s", S.view ? "FFT" : "czas");
+        } else if (i == MI_FWIN) {
+            snprintf(t, OV_CHARS + 1, "Okno FFT:      %s", fft_win_name[S.fwin]);
         } else if (i == MI_MEAS) {
             if (S.meas < 0) snprintf(t, OV_CHARS + 1, "Pomiary:       wyl");
             else            snprintf(t, OV_CHARS + 1, "Pomiary:       CH%d", S.meas + 1);
@@ -279,6 +291,8 @@ static void menu_activate(void)
     if (i < MI_COUP) { S.ch[i].probe10 = !S.ch[i].probe10; }
     else if (i < MI_MEAS) { int c = i - MI_COUP; afe_set_dc(c, !afe_dc(c)); afe_settle = 1; }
     else if (i == MI_MEAS) { S.meas = (int8_t)(S.meas + 1); if (S.meas >= NCH) S.meas = -1; }
+    else if (i == MI_VIEW) { S.view = !S.view; tb_dirty = 1; }
+    else if (i == MI_FWIN) { S.fwin = (uint8_t)((S.fwin + 1) % WIN_N); }
     else if (i == MI_TSRC) { S.trig_ch = (uint8_t)((S.trig_ch + 1) % NCH); }
     else if (i == MI_EDGE) { S.ch[S.trig_ch].edge = !S.ch[S.trig_ch].edge; }
     else if (i == MI_OVS)  { S.ovs = !S.ovs; tb_dirty = 1; }
@@ -405,6 +419,14 @@ static void draw_status(void)
              S.run ? "RUN" : "STOP", S.mode == MODE_SINGLE ? "SNGL" : mode_name[S.mode],
              tb, S.xmode ? "<>" : "", tc + 1, S.ch[tc].edge ? 'v' : '^', lv,
              S.ch[tc].lauto ? "A" : "", state, fr);
+    if (S.view) {                                         /* FFT: zakres, dz, poziom odniesienia */
+        char sp[16], dv[16];
+        uint32_t span_mhz = acq_fs_hz() * 500u;           /* fs/2 w mHz */
+        fmt_f(sp, sizeof sp, span_mhz);
+        fmt_f(dv, sizeof dv, span_mhz / 10u);
+        snprintf(s, sizeof s, "%-4s FFT 0-%s %s/d %+ddBV %ddB/d",
+                 S.run ? "RUN" : "STOP", sp, dv, S.fref, fdb_tab[S.fdb]);
+    }
     snprintf(pad, sizeof pad, "%-48.48s", s);             /* stała szerokość (ikonka baterii z prawej) */
     lcd_text(2, 4, pad, S.run ? C_WHITE : C_ORANGE, COL_BAR, 1);
     draw_battery();
@@ -497,7 +519,75 @@ static void build_view(float pos0, int triggered)
     gfx_trig_y = S.ch[tc].on ? clamp_band(tc, v_to_y(tc, S.ch[tc].lvl)) : -1;
     gfx_trig_x = triggered ? (int16_t)(PLOT_W / 2 + S.hpos) : -1;
     if (S.meas >= 0) measure(S.meas);
-    meas_build();
+    meas_build();                                        /* (w trybie czasu - ramka pomiarów) */
+    menu_build();
+    frame_pending = 1;
+    t_last_frame = HAL_GetTick();
+}
+
+/* ---------------------------------------------------------------- FFT */
+
+static uint32_t fft_cyc, fpk_mhz;            /* czas FFT [cykle], częstotliwość piku [mHz] */
+static float    fpk_db;                      /* poziom piku [dBV] */
+
+/* Widmo kanału aktywnego na cały ekran: kolumna = maks. z prążków w niej, oś Y w dB */
+static void fft_view(void)
+{
+    const int c = S.active;
+    const int n = ACQ_NMAX;                              /* w trybie FFT blok ma zawsze 4096 próbek */
+    float *x = acq_scratch(0), *work = acq_scratch(1);   /* bufory DMA wolne między blokami */
+    float *db = x;                                       /* wynik w dBV wraca do x[0 .. n/2] */
+    const uint16_t *d = acq_ch(c);
+    const float k = v_per_code(c) * probe(c), z = zero_code(c);
+    for (int i = 0; i < n; i++) x[i] = ((float)d[i] - z) * k;
+    fft_cyc = fft_spectrum(x, work, n, S.fwin);         /* CMSIS-DSP arm_rfft_fast_f32 */
+
+    const int M = n / 2;
+    const float pxdb = (float)DIV_Y / (float)fdb_tab[S.fdb];   /* pikseli na dB */
+    trace_t *tr = &gfx_tr[c];
+    float prev = 0.0f;
+    for (int x0 = 0; x0 < PLOT_W; x0++) {
+        int k0 = x0 * M / PLOT_W, k1 = (x0 + 1) * M / PLOT_W;
+        if (k1 <= k0) k1 = k0 + 1;
+        float m = -300.0f;
+        for (int b = k0; b < k1; b++) if (db[b] > m) m = db[b];
+        float y = ((float)S.fref - m) * pxdb;
+        if (y < 0.0f) y = 0.0f;
+        if (y > (float)(PLOT_H - 1)) y = (float)(PLOT_H - 1);
+        float lo = y, hi = y;
+        if (x0 > 0) { if (prev < lo) lo = prev; if (prev > hi) hi = prev; }
+        prev = y;
+        tr->ymin[x0] = (int16_t)(lo + 0.5f);
+        tr->ymax[x0] = (int16_t)(hi + 0.5f);
+    }
+    for (int i = 0; i < NCH; i++) gfx_tr[i].on = (i == c);
+
+    /* pik (bez okolicy składowej stałej) + interpolacja paraboliczna na dB */
+    int kp = 3;
+    for (int b = 4; b < M; b++) if (db[b] > db[kp]) kp = b;
+    float a = db[kp - 1], b0 = db[kp], cc = db[kp + 1], den = a - 2.0f * b0 + cc;
+    float dk = (den != 0.0f) ? 0.5f * (a - cc) / den : 0.0f;
+    if (dk > 0.5f) dk = 0.5f;
+    if (dk < -0.5f) dk = -0.5f;
+    fpk_mhz = (uint32_t)(((float)kp + dk) * (float)acq_fs_hz() / (float)n * 1000.0f);
+    fpk_db = b0 - 0.25f * (a - cc) * dk;
+
+    /* ramka z opisem */
+    overlay_t *o = &gfx_ov[1];
+    char v[16];
+    o->on = 1; o->x = 1; o->y = 1; o->w = 15 * 6 + 6; o->n = 5; o->hl = -1;
+    for (int i = 0; i < 5; i++) o->fg[i] = ch_color[c];
+    snprintf(o->txt[0], OV_CHARS + 1, "FFT CH%d %s", c + 1, fft_win_name[S.fwin]);
+    fmt_f(v, sizeof v, fpk_mhz);
+    snprintf(o->txt[1], OV_CHARS + 1, "pik %s", v);
+    int dbx10 = (int)(fpk_db * 10.0f + (fpk_db >= 0.0f ? 0.5f : -0.5f));
+    snprintf(o->txt[2], OV_CHARS + 1, "    %s%d.%ddBV", dbx10 < 0 ? "-" : "+", abs(dbx10) / 10, abs(dbx10) % 10);
+    fmt_v(v, sizeof v, powf(10.0f, fpk_db / 20.0f));
+    snprintf(o->txt[3], OV_CHARS + 1, "    %.10srms", v);
+    fmt_f(v, sizeof v, (uint32_t)((uint64_t)acq_fs_hz() * 1000u / (uint32_t)n));
+    snprintf(o->txt[4], OV_CHARS + 1, "df %s", v);
+
+    gfx_trig_x = gfx_trig_y = -1;
     menu_build();
     frame_pending = 1;
     t_last_frame = HAL_GetTick();
@@ -509,6 +599,14 @@ static void build_view(float pos0, int triggered)
 static void process_block(int live)
 {
     const int n = acq_n();
+    if (S.view) {                                        /* FFT: cały blok, bez wyzwalania */
+        fft_view();
+        if (live) {
+            state = "FFT";
+            if (S.mode == MODE_SINGLE) { S.run = 0; state = "STOP"; }
+        }
+        return;
+    }
     for (int c = 0; c < NCH; c++) {                       /* zakres każdego kanału */
         const uint16_t *d = acq_ch(c);
         uint16_t mn = 4095, mx = 0;
@@ -577,7 +675,7 @@ static void send_status(void)
            " f=%lu.%03lu on=%d%d%d%d g=%s,%s,%s,%s cpl=%c%c%c%c pr=%d,%d,%d,%d"
            " vdiv=%ld,%ld,%ld,%ld off=%ld,%ld,%ld,%ld vpp=%ld,%ld,%ld,%ld"
            " act=%d xm=%c ym=%c hpos=%d menu=%d meas=%d scale=%s fps=%lu fsm=%lu"
-           " cal1k=%d z=%d,%d gf=%d,%d vbat=%ld bat=%d\r\n",
+           " cal1k=%d z=%d,%d gf=%d,%d vbat=%ld bat=%d view=%s fwin=%s fref=%d fdb=%d fpk=%lu.%03lu fpkdb=%d fftus=%lu\r\n",
            S.run, mode_name[S.mode], state, tc + 1, S.ch[tc].edge ? 'F' : 'R', S.ch[tc].lauto,
            (long)(S.ch[tc].lvl * probe(tc) * 1000.0f), tb,
            (unsigned long)acq_fs_hz(), (unsigned long)acq_ovs(), S.ovs, acq_n(),
@@ -590,7 +688,10 @@ static void send_status(void)
            S.active + 1, S.xmode ? 'P' : 'T', S.ymode ? 'P' : 'V', S.hpos, menu_open, S.meas + 1,
            S.scale_in ? "IN" : "ADC", (unsigned long)fps, (unsigned long)fsm,
            S.cal1k, cal_zero[0][afe_gain(0)], cal_zero[1][afe_gain(1)], S.ch[0].gforce, S.ch[1].gforce,
-           (long)(vbat * 1000.0f), vbat > VBAT_NONE ? bat_percent(vbat) : -1);
+           (long)(vbat * 1000.0f), vbat > VBAT_NONE ? bat_percent(vbat) : -1,
+           S.view ? "FFT" : "T", fft_win_name[S.fwin], S.fref, fdb_tab[S.fdb],
+           (unsigned long)(fpk_mhz / 1000u), (unsigned long)(fpk_mhz % 1000u), (int)(fpk_db * 10.0f),
+           (unsigned long)(fft_cyc / 156u));
 }
 
 static void help(void)
@@ -606,7 +707,8 @@ static void help(void)
            "  PROBE <1-4|A> 1|10  COUP <1-4|A> AC|DC|T  MEAS <1-4>|OFF  MENU\r\n"
            "  SCALE IN|ADC  OVS ON|OFF  STAT  HELP\r\n"
            "  CALZERO (wejscia zwarte) | CALCLEAR   CAL1K ON|OFF\r\n"
-           "  GAIN <1-4|A> AUTO|1|2|5|10          wymuszenie wzmocnienia (diagnostyka)\r\n", TB_MAX);
+           "  GAIN <1-4|A> AUTO|1|2|5|10          wymuszenie wzmocnienia (diagnostyka)\r\n"
+           "  VIEW T|TIME|FFT  FFTWIN HANN|RECT|FLAT  FFTREF <dBV>|+|-  FFTDB 5|10|20\r\n", TB_MAX);
 }
 
 /* numer kanału z "1".."4" albo "A" (aktywny); -1 = błąd */
@@ -738,14 +840,38 @@ static void command(char *ln, int quiet)
         t_menu = HAL_GetTick();
     }
     else if (!strcmp(cmd, "XROT") && dir1) {
-        if (S.xmode) hpos_step(dir1);
+        if (S.xmode && !S.view) hpos_step(dir1);
         else { int j = S.tb + dir1; if (j >= 0 && j <= TB_MAX) { S.tb = (uint8_t)j; tb_dirty = 1; } }
     }
     else if (!strcmp(cmd, "XPUSH")) S.xmode = !S.xmode;
     else if (!strcmp(cmd, "YROT") && dir1) {
-        if (S.ymode) offset_step(S.active, dir1); else vdiv_step(S.active, dir1);
+        if (S.view) { int r = S.fref - 5 * dir1; S.fref = (int8_t)(r < -60 ? -60 : r > 40 ? 40 : r); }  /* FFT: poziom odn. */
+        else if (S.ymode) offset_step(S.active, dir1);
+        else vdiv_step(S.active, dir1);
     }
-    else if (!strcmp(cmd, "YPUSH")) S.ymode = !S.ymode;
+    else if (!strcmp(cmd, "YPUSH")) {
+        if (S.view) S.fdb = (uint8_t)((S.fdb + 1) % 3);  /* FFT: 5/10/20 dB/dz */
+        else S.ymode = !S.ymode;
+    }
+    else if (!strcmp(cmd, "VIEW") && a1) {
+        uint8_t v = (a1[0] == 'T' && !a1[1]) ? !S.view : !strcmp(a1, "FFT");
+        if (v != S.view) { S.view = v; tb_dirty = 1; }
+        if (!S.view) { gfx_ov[1].on = 0; }
+    }
+    else if (!strcmp(cmd, "FFTWIN") && a1) {
+        if (!strcmp(a1, "HANN")) S.fwin = WIN_HANN;
+        else if (!strncmp(a1, "RECT", 4) || !strncmp(a1, "PROST", 5)) S.fwin = WIN_RECT;
+        else if (!strncmp(a1, "FLAT", 4)) S.fwin = WIN_FLAT;
+        else ok = 0;
+    }
+    else if (!strcmp(cmd, "FFTREF") && a1) {
+        int r = dir1 ? S.fref + 5 * dir1 : atoi(a1);
+        S.fref = (int8_t)(r < -60 ? -60 : r > 40 ? 40 : r);
+    }
+    else if (!strcmp(cmd, "FFTDB") && a1) {
+        int v = atoi(a1);
+        if (v == 5) S.fdb = 0; else if (v == 10) S.fdb = 1; else if (v == 20) S.fdb = 2; else ok = 0;
+    }
     else if (!strcmp(cmd, "RUN"))    { S.run = 1; if (S.mode == MODE_SINGLE) S.mode = MODE_AUTO; }
     else if (!strcmp(cmd, "STOP"))   { S.run = 0; state = "STOP"; }
     else if (!strcmp(cmd, "RUNBTN")) {
@@ -814,6 +940,13 @@ static void command(char *ln, int quiet)
         else for (int i = 0; i < AFE_NG; i++) if (!strcmp(a2, afe_gain_name[i])) g = i;
         if (g == -2) ok = 0; else S.ch[ch].gforce = (int8_t)g;
     }
+    else if (!strcmp(cmd, "RAW")) {                       /* diagnostyka wzmocnienia: surowe kody ADC */
+        printf("74HC595 = 0x%02X (QA..QH = CH1 A0,A1, CH2 A0,A1, ...)\r\n", afe_byte());
+        for (int c = 0; c < NCH; c++)
+            printf("CH%d: G%s%s  kody min %u max %u  rozpietosc %u  (A1A0 = %d%d)\r\n", c + 1,
+                   afe_gain_name[afe_gain(c)], S.ch[c].gforce >= 0 ? " wymuszone" : "",
+                   vmin[c], vmax[c], vmax[c] - vmin[c], afe_gain(c) >> 1, afe_gain(c) & 1);
+    }
     else if (!strcmp(cmd, "CALZERO")) cal_start();
     else if (!strcmp(cmd, "CALCLEAR")) { memset(cal_zero, 0, sizeof cal_zero); calib_save(); }
     else if (!strcmp(cmd, "CAL1K") && a1) set_cal1k(!strcmp(a1, "ON"));
@@ -843,6 +976,7 @@ void app_init(void)
     printf("Wpisz HELP. Pilot z PC: tools/remote.py\r\n");
     afe_init();                         /* najpierw: znane wzmocnienie G1 na wyjściach 74HC595 */
     calib_load();
+    fft_init();
     /* podświetlenie: LED wyświetlacza (J8 pin 8) = PC7 = TIM8_CH2, PWM 20 kHz, CCR2 7799 = pełna jasność */
     HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_2);
     /* sygnał kalibracyjny 1 kHz, 50 % na J13 (PC12 = TIM5_CH2) - kompensacja dzielnika, testy */
@@ -890,10 +1024,11 @@ void app_poll(void)
         have_block = 1;
         if (acq_half_cycles() < half_min) half_min = acq_half_cycles();
         if (cal_g >= 0) cal_block(); else process_block(1);
-    } else if (view_dirty && have_block) {
+    } else if (view_dirty && have_block && !(S.view && acq_busy())) {
         process_block(0);                                 /* przerysowanie bez nowego bloku */
     }
-    view_dirty = 0;
+    /* FFT liczy w buforach DMA - przerysowanie widma czeka, aż blok się skończy */
+    if (!(S.view && acq_busy())) view_dirty = 0;
 
     /* następny blok zbiera się w tle (także w czasie wysyłania ramki), ale dopiero po wysłaniu
      * nowego wzmocnienia do 74HC595 */

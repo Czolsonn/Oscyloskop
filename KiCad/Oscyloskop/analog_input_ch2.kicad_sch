@@ -4310,7 +4310,18 @@
 				)
 			)
 		)
-		(property "Description" "C23065"
+		(property "Description" ""
+			(at 181.61 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23065"
 			(at 181.61 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4388,7 +4399,18 @@
 				)
 			)
 		)
-		(property "Description" "C105620"
+		(property "Description" ""
+			(at 222.25 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105620"
 			(at 222.25 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -4471,6 +4493,18 @@
 			)
 		)
 		(property "Description" "SPST-NO Solid State Relay Surface Mount PCB Mount PhotoMOS, 500 mA, 1.5 V | Panasonic Electronic Components AQY212S"
+			(at 120.65 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "LCSC" "C1525231"
 			(at 120.65 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -4699,7 +4733,18 @@
 				)
 			)
 		)
-		(property "Description" "C113797"
+		(property "Description" ""
+			(at 224.79 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C113797"
 			(at 224.79 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -5012,7 +5057,18 @@
 				)
 			)
 		)
-		(property "Description" "C105620"
+		(property "Description" ""
+			(at 181.61 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105620"
 			(at 181.61 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5090,7 +5146,18 @@
 				)
 			)
 		)
-		(property "Description" "C1671"
+		(property "Description" ""
+			(at 83.82 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1671"
 			(at 83.82 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5172,7 +5239,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 233.68 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 233.68 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5251,7 +5329,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 77.47 24.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 77.47 24.13 0)
 			(hide yes)
 			(show_name no)
@@ -5331,7 +5420,18 @@
 				)
 			)
 		)
-		(property "Description" "C22854"
+		(property "Description" ""
+			(at 199.39 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22854"
 			(at 199.39 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -5647,7 +5747,18 @@
 				)
 			)
 		)
-		(property "Description" "C865696"
+		(property "Description" ""
+			(at 73.66 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2074579"
 			(at 73.66 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5726,7 +5837,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 231.14 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 231.14 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -5806,7 +5928,18 @@
 				)
 			)
 		)
-		(property "Description" "C3013231"
+		(property "Description" ""
+			(at 62.23 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3013231"
 			(at 62.23 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -5964,7 +6097,18 @@
 				)
 			)
 		)
-		(property "Description" "C22868"
+		(property "Description" ""
+			(at 237.49 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22868"
 			(at 237.49 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -6044,7 +6188,18 @@
 				)
 			)
 		)
-		(property "Description" "C23151"
+		(property "Description" ""
+			(at 137.16 27.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23151"
 			(at 137.16 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -6123,7 +6278,18 @@
 				)
 			)
 		)
-		(property "Description" "C23078"
+		(property "Description" ""
+			(at 255.27 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23078"
 			(at 255.27 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -6360,7 +6526,18 @@
 				)
 			)
 		)
-		(property "Description" "C5123589"
+		(property "Description" ""
+			(at 73.66 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5123589"
 			(at 73.66 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -6519,7 +6696,18 @@
 				)
 			)
 		)
-		(property "Description" "C22854"
+		(property "Description" ""
+			(at 212.09 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22854"
 			(at 212.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -6688,6 +6876,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1848193"
+			(at 175.26 41.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "65ee5de3-5b5a-47f7-bee9-2dafa5b3aadd")
 		)
@@ -6771,6 +6970,18 @@
 			)
 		)
 		(property "Description" "3-pA on-state leakage current, 5-V, 4:1, 1-channel precision multiplexer"
+			(at 214.63 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "LCSC" "C2879206"
 			(at 214.63 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -6971,6 +7182,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C36382904"
+			(at 44.45 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fa2029c6-480d-4828-bc81-2b5d91726903")
 		)
@@ -7042,7 +7264,18 @@
 				)
 			)
 		)
-		(property "Description" "C23065"
+		(property "Description" ""
+			(at 180.34 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23065"
 			(at 180.34 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -7276,7 +7509,18 @@
 				)
 			)
 		)
-		(property "Description" "C527036"
+		(property "Description" ""
+			(at 62.23 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C527036"
 			(at 62.23 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7358,7 +7602,18 @@
 				)
 			)
 		)
-		(property "Description" "C107038"
+		(property "Description" ""
+			(at 270.51 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107038"
 			(at 270.51 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -7518,7 +7773,18 @@
 				)
 			)
 		)
-		(property "Description" "C7250"
+		(property "Description" ""
+			(at 127 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7250"
 			(at 127 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -7598,7 +7864,18 @@
 				)
 			)
 		)
-		(property "Description" "C23182"
+		(property "Description" ""
+			(at 261.62 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23182"
 			(at 261.62 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -7836,7 +8113,18 @@
 				)
 			)
 		)
-		(property "Description" "C3273397"
+		(property "Description" ""
+			(at 91.44 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3273397"
 			(at 91.44 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -7917,6 +8205,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 237.49 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1848193"
 			(at 237.49 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8086,7 +8385,18 @@
 				)
 			)
 		)
-		(property "Description" "C2894187"
+		(property "Description" ""
+			(at 115.57 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2894187"
 			(at 115.57 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -8165,7 +8475,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 176.53 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 176.53 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -8325,7 +8646,18 @@
 				)
 			)
 		)
-		(property "Description" "C2837587"
+		(property "Description" ""
+			(at 29.21 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2837587"
 			(at 29.21 39.37 0)
 			(hide yes)
 			(show_name no)

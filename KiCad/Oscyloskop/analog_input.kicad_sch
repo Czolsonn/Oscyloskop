@@ -4245,6 +4245,18 @@
 				(justify bottom)
 			)
 		)
+		(property "LCSC" "C2879206"
+			(at 214.63 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
 		(property "MF" "Texas Instruments"
 			(at 214.63 101.6 0)
 			(hide yes)
@@ -4330,34 +4342,34 @@
 			)
 		)
 		(pin "2"
-			(uuid "d7d46726-b3e7-4782-8ae0-c67ff574897c")
+			(uuid "003ca6a8-3fd5-4637-baad-841e7e36671d")
 		)
 		(pin "1"
-			(uuid "a8d603d3-e523-42d6-957f-6aa3b517f20c")
+			(uuid "c2499ab7-4808-416f-b6bb-640526608a7e")
 		)
 		(pin "3"
-			(uuid "56fb25ea-f0ef-4ed2-94bf-b38bba5fd3e5")
+			(uuid "e675db24-c945-4f40-875e-077968cafc35")
 		)
 		(pin "6"
-			(uuid "6d138107-d984-4cf9-ba13-8767e212da68")
+			(uuid "43d4a916-b9de-4acd-a694-af2aa09d79b0")
 		)
 		(pin "7"
-			(uuid "aec030a1-9c1f-4e83-884f-9d6c1d429d8d")
+			(uuid "c4023e00-a912-4095-96fc-9f0f958340a3")
 		)
 		(pin "9"
-			(uuid "460c394e-3740-4d9a-8c13-c6f312795d87")
+			(uuid "5eb97173-5c80-431a-8b49-24e1dfe754a5")
 		)
 		(pin "4"
-			(uuid "c19ca859-38fa-470a-8cc8-68b87a55d2e8")
+			(uuid "a2a365d1-1f48-4be8-9d41-c9ba22d56c18")
 		)
 		(pin "8"
-			(uuid "f10bec84-3676-4594-a070-1731e665fc7e")
+			(uuid "8b93e7ad-862d-4b47-8c73-62e1c562e8dc")
 		)
 		(pin "10"
-			(uuid "3cf9cf28-ff93-4728-8526-80f550865398")
+			(uuid "9fef0eee-f07d-4ded-8ec5-4471c9e5a359")
 		)
 		(pin "5"
-			(uuid "8f0b6bef-8345-4f5f-9b4a-d4ae3b3d605c")
+			(uuid "707fd8d1-fdeb-4944-b153-f6bc16bd2e97")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4423,7 +4435,18 @@
 				)
 			)
 		)
-		(property "Description" "C7250"
+		(property "Description" ""
+			(at 127 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7250"
 			(at 127 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -4435,10 +4458,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "49bc429c-5609-426b-846e-efc2244f50a1")
+			(uuid "2b17310a-f27b-4150-8105-7d7aec48b76e")
 		)
 		(pin "2"
-			(uuid "f1b48a53-6b5c-4fef-9123-77f3b88e274c")
+			(uuid "46f30c3e-6add-480b-b330-710a970a8564")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4517,7 +4540,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d0e12c0-ad02-4c34-88aa-02ddc2e3f510")
+			(uuid "d3056c87-09ff-43b1-a9d8-d3c2b8d8dfcb")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4580,7 +4603,18 @@
 				)
 			)
 		)
-		(property "Description" "C1671"
+		(property "Description" ""
+			(at 83.82 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1671"
 			(at 83.82 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -4592,10 +4626,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a10ac5cc-274f-49a9-872c-c8df84ae8524")
+			(uuid "d8d98222-e651-42f0-9bc5-25fd257d9286")
 		)
 		(pin "2"
-			(uuid "a90b3c0a-5fd5-4e66-b2c2-d6e8c16b4967")
+			(uuid "87ffce01-6ad0-4590-b145-c6eee626afc4")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4672,7 +4706,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f3fce765-1fc2-4de8-8ca0-69ba5a44683c")
+			(uuid "43d55540-e78c-49e3-9318-46388c97fc82")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4737,7 +4771,18 @@
 				)
 			)
 		)
-		(property "Description" "C23065"
+		(property "Description" ""
+			(at 181.61 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23065"
 			(at 181.61 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -4749,21 +4794,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "24629dc8-49ad-4fd1-b1fc-08e0fd75ba0d")
+			(uuid "16198f9c-5fe0-4d03-977b-2f87916dc3ea")
 		)
 		(pin "2"
-			(uuid "c708f222-b568-40bb-8b81-b90fa581df04")
+			(uuid "e4a5553e-65da-43b0-ae60-b99ffc518309")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "R15")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -4823,7 +4862,18 @@
 				)
 			)
 		)
-		(property "Description" "C22854"
+		(property "Description" ""
+			(at 212.09 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22854"
 			(at 212.09 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -4835,10 +4885,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "04d5ce74-bdba-4c1e-bbab-52963289a785")
+			(uuid "21fb6ced-de39-4e73-a359-be6b321cb014")
 		)
 		(pin "2"
-			(uuid "5fa36004-da8d-4bab-b09a-bbf290a6dfa3")
+			(uuid "2814e8a8-3ce4-4f23-94cd-916c04ca07df")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4902,7 +4952,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 176.53 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 176.53 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -4914,10 +4975,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "28e67605-3e73-41d8-ac66-9b2713509e94")
+			(uuid "a8611221-dadd-4085-b459-22b8da230313")
 		)
 		(pin "2"
-			(uuid "6d4ede52-e68e-4bbc-a328-3ea2ed5f7171")
+			(uuid "79dffa41-30f7-4a91-b2fc-b83ddaa03bdc")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -4982,7 +5043,18 @@
 				)
 			)
 		)
-		(property "Description" "C22854"
+		(property "Description" ""
+			(at 199.39 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22854"
 			(at 199.39 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -4994,10 +5066,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "96700147-c171-4918-a73e-39131ab9f80b")
+			(uuid "5e5e3f1f-c21c-41a3-ad79-d59c58ad8ad3")
 		)
 		(pin "2"
-			(uuid "b1d832b6-a018-4ba8-be2a-90a81fb01c84")
+			(uuid "cda993d6-71a4-4e14-a40e-fbf06729cabd")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5060,7 +5132,18 @@
 				)
 			)
 		)
-		(property "Description" "C113797"
+		(property "Description" ""
+			(at 224.79 26.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C113797"
 			(at 224.79 26.67 0)
 			(hide yes)
 			(show_name no)
@@ -5072,10 +5155,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b8ecb75f-c046-470c-a70a-c3dfebaf1080")
+			(uuid "106531a2-5e46-4e68-9ac0-9dfb83c52657")
 		)
 		(pin "2"
-			(uuid "97cc67da-efda-4394-af36-609ffbfaf604")
+			(uuid "828fad34-56c7-4cc4-980b-76e0949018a3")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5152,18 +5235,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "457e90ef-8ab9-4800-89de-6843dbec2b2d")
+			(uuid "ce1fc25c-e9dc-42a0-9cb1-6a654504fc5f")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "#PWR021")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -5237,7 +5314,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f172dfb3-6eb8-4444-9e66-e45236fede6d")
+			(uuid "ee4e5484-733c-4e6d-8473-412d63b0157b")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5316,7 +5393,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "70a812e7-221d-46d3-8acb-27db7da3d8e8")
+			(uuid "ef1af2f1-bf90-4259-bb45-ce38b9919090")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5381,7 +5458,18 @@
 				)
 			)
 		)
-		(property "Description" "C23151"
+		(property "Description" ""
+			(at 137.16 29.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23151"
 			(at 137.16 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -5393,10 +5481,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "48007a2d-15e4-4a78-9b0e-55ed01b214e7")
+			(uuid "a094490e-ecca-4761-a03d-38cdc0ec19c9")
 		)
 		(pin "2"
-			(uuid "3febcf12-bbe9-442b-aff7-6eb36f79b4e1")
+			(uuid "82e723d8-f18d-44e1-b219-9fea14d4a3c2")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5419,7 +5507,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3d1089b3-b01f-40cb-8c5e-b7af67a2c19a")
-		(property "Reference" "R27"
+		(property "Reference" "R10"
 			(at 76.2 33.0199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5463,7 +5551,18 @@
 				)
 			)
 		)
-		(property "Description" "C865696"
+		(property "Description" ""
+			(at 73.66 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2074579"
 			(at 73.66 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -5475,15 +5574,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "7fe54b80-8d18-4872-b9c6-8bbb33c1101e")
+			(uuid "0ffb875f-3806-4a3d-9048-b2f6100feb35")
 		)
 		(pin "2"
-			(uuid "cbde4749-560a-421f-8640-6f865fd89411")
+			(uuid "22d5c718-1c70-447e-946a-1e4054baf959")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
-					(reference "R27")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -5556,7 +5655,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb84aaf1-2928-4fee-a6c7-ed49a495aa3c")
+			(uuid "71951693-76e7-4ad6-8ede-aae1687cc9c8")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5635,18 +5734,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a4c40f6c-a563-43f6-b355-1f01edcb5b53")
+			(uuid "65726dd6-df96-40a1-bca9-47701b9acdd4")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "#PWR074")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -5719,18 +5812,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9a0e369-d245-49c0-93d0-8604488d63a9")
+			(uuid "15d60831-e8ce-4e0e-ae8a-fd2b5ee154cd")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "#PWR035")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -5792,7 +5879,18 @@
 				)
 			)
 		)
-		(property "Description" "C2837587"
+		(property "Description" ""
+			(at 29.21 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2837587"
 			(at 29.21 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -5804,10 +5902,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2abbaefd-f54d-4017-9dff-ab4c0357a5f7")
+			(uuid "b756c5b5-5ed1-4d83-a70c-da0201bb101b")
 		)
 		(pin "2"
-			(uuid "e93f0792-30d8-48f4-9661-022d026da2b3")
+			(uuid "6f1c4d81-774a-438a-89fb-b64d11d39764")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5885,7 +5983,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b4ff9cff-2386-4b1b-a539-ef96cf1c03e9")
+			(uuid "2c7f9364-57e1-4c02-b3d0-b7e446ec2222")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -5964,7 +6062,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9b3ed60b-0fca-4e42-9aa4-7f250821e9f9")
+			(uuid "a5d4eb67-44ef-4446-8afe-0734f05eeb46")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6040,23 +6138,34 @@
 				)
 			)
 		)
+		(property "LCSC" "C1848193"
+			(at 237.49 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "df04f897-22f7-4389-9c9f-9669215577bd")
+			(uuid "72b1d3d7-bd41-48ed-bc98-a3c61f97e5d3")
 		)
 		(pin "4"
-			(uuid "933d0ab5-9f73-4555-8fb4-17d4ea0f3aee")
+			(uuid "3d2b09a8-7eab-44cf-88ad-1d93af4610b0")
 		)
 		(pin "9"
-			(uuid "58ac4c67-68d9-4da5-94f2-c060c60477a4")
+			(uuid "273e980e-8503-40e4-a55d-5a0862ed3677")
 		)
 		(pin "6"
-			(uuid "6259d1fa-57c1-47d2-8a48-53a6fe57de17")
+			(uuid "711006ee-dcbf-44be-9034-1ca1bcd42db7")
 		)
 		(pin "7"
-			(uuid "6f687039-7eaf-42b0-bfab-80ec2fc24dcc")
+			(uuid "1f38be63-f5ce-4d25-984f-74f84efe8018")
 		)
 		(pin "3"
-			(uuid "32586157-10cc-4492-94d3-5835a02efe22")
+			(uuid "7c0fe691-d5fc-4a9f-ad3e-aa1bbe2d3de3")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6120,7 +6229,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 231.14 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 231.14 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -6132,10 +6252,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e23509b6-44ec-4452-be5b-e5c67d48decd")
+			(uuid "12e97b51-21ed-4a78-b527-a99a7484862d")
 		)
 		(pin "2"
-			(uuid "759a14a1-ebc3-450e-bd22-ed5ede10078f")
+			(uuid "3e6b1a59-7d0d-4e66-92b9-5b8365e60fe5")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6198,7 +6318,18 @@
 				)
 			)
 		)
-		(property "Description" "C105620"
+		(property "Description" ""
+			(at 222.25 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105620"
 			(at 222.25 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -6210,10 +6341,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "41b375ab-88c7-4e75-a3b2-064aaa45e11b")
+			(uuid "a3f9ced4-4592-4843-bf80-7239c38403f8")
 		)
 		(pin "2"
-			(uuid "e6e9c26a-f85c-4056-86ec-85af31af9d15")
+			(uuid "bf3a011a-94a7-4407-8d46-ce1f2b770171")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6291,7 +6422,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "14108dee-0cb8-4726-9757-b56f64403216")
+			(uuid "83cf2126-3eb9-4078-8c7b-8471a9f342c6")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6313,7 +6444,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8dd7a794-c8be-4e7a-abe9-e19f9ad721a5")
-		(property "Reference" "R29"
+		(property "Reference" "R11"
 			(at 76.2 45.466 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6357,7 +6488,18 @@
 				)
 			)
 		)
-		(property "Description" "C5123589"
+		(property "Description" ""
+			(at 73.66 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5123589"
 			(at 73.66 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -6369,15 +6511,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "bba47906-29c5-4eeb-81c2-c0f59f9c85d4")
+			(uuid "5d54593f-0a2d-4936-8858-af86cd8ebc14")
 		)
 		(pin "2"
-			(uuid "95aa8d54-7b46-456d-a948-70ce3754731b")
+			(uuid "5b2711ee-fc15-488d-bd84-bd338a8bddda")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
-					(reference "R29")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -6436,7 +6578,18 @@
 				)
 			)
 		)
-		(property "Description" "C23065"
+		(property "Description" ""
+			(at 180.34 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23065"
 			(at 180.34 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6448,21 +6601,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "86a514a7-8c9a-4005-abee-c95c28b49e05")
+			(uuid "d49ebc42-3160-46be-9be2-17886192193d")
 		)
 		(pin "2"
-			(uuid "4fa81ede-e12a-4ded-9295-f5724dada53f")
+			(uuid "982755f8-9b51-46d2-bbec-711af3274efa")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "R12")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -6536,7 +6683,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "88ed7955-0c79-4160-bc94-ee89e365fafb")
+			(uuid "9674cb22-7c11-47d1-9bfa-20727209e38f")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6614,7 +6761,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f4894a5e-84aa-4081-a7cd-1a7d281731b7")
+			(uuid "047a7bb2-86ee-411c-870f-61fc66c954db")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6690,23 +6837,34 @@
 				)
 			)
 		)
+		(property "LCSC" "C1848193"
+			(at 175.26 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
-			(uuid "5c5a1671-5cf7-4b4c-8719-445af79fc62e")
+			(uuid "fd3f6a1b-b054-4da7-9959-ee15ef5b2803")
 		)
 		(pin "4"
-			(uuid "46448013-84c7-4c36-b4c5-7888113415c6")
+			(uuid "c7680849-faa0-4a4c-9f1c-528fab1d0aa8")
 		)
 		(pin "9"
-			(uuid "dc57320a-5af1-4ee0-ba11-4125860bc783")
+			(uuid "9c285d1d-d0f6-4cf3-91f3-8edb1fd8c4e4")
 		)
 		(pin "6"
-			(uuid "c9638c9e-7adc-41f7-bf4e-faf8373a1a5c")
+			(uuid "5dabd12f-83f4-4904-baef-a4ef59d7c094")
 		)
 		(pin "7"
-			(uuid "90df04f2-d67b-4f22-b50c-ae029cc71a30")
+			(uuid "5dedf60d-f972-45fc-b1f8-d2d8b53b8ff4")
 		)
 		(pin "3"
-			(uuid "29f96b49-7613-46d1-82f5-480a1eeb9da8")
+			(uuid "6988250f-d3a5-49de-9730-65bceb7bc947")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6784,7 +6942,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ec05df7-dbfe-4df9-8eb7-e1b5ba0767bc")
+			(uuid "9ba5bccc-413d-4c7c-bee5-26f5e1f8d87e")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -6852,6 +7010,18 @@
 			)
 		)
 		(property "Description" "SPST-NO Solid State Relay Surface Mount PCB Mount PhotoMOS, 500 mA, 1.5 V | Panasonic Electronic Components AQY212S"
+			(at 120.65 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify bottom)
+			)
+		)
+		(property "LCSC" "C1525231"
 			(at 120.65 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -7008,16 +7178,16 @@
 			)
 		)
 		(pin "4"
-			(uuid "151ae842-059c-4910-84e8-14423b624903")
+			(uuid "ad77bde9-fb62-4ef8-bc37-d2d425429fc8")
 		)
 		(pin "2"
-			(uuid "fe43ac5e-31fd-490d-8f7a-ab81a37b1d1c")
+			(uuid "f2c88293-96a5-4b81-8b16-05836ce74272")
 		)
 		(pin "1"
-			(uuid "17fa8253-7e28-440a-bb5a-b2d5443c7e9a")
+			(uuid "d9975f7d-2e51-4985-a688-e894eb191bc7")
 		)
 		(pin "3"
-			(uuid "3820d559-c33f-4e3c-b85c-b765ff06be0b")
+			(uuid "ed69abc6-1a15-4ff5-96fb-2079925e1703")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7081,7 +7251,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 77.47 25.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 77.47 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -7093,10 +7274,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3073288e-1f78-4c72-a000-c937e95a8866")
+			(uuid "29779d90-fbdc-492d-8086-eec74905fe9e")
 		)
 		(pin "2"
-			(uuid "5dd0cfeb-8c75-4ceb-ac3b-60372733640d")
+			(uuid "a788f939-fcbf-4cb8-9456-9dd5431804ad")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7119,7 +7300,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a146ba95-1873-4019-b726-580f949537f1")
-		(property "Reference" "R20"
+		(property "Reference" "R9"
 			(at 62.23 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7161,7 +7342,18 @@
 				)
 			)
 		)
-		(property "Description" "C3013231"
+		(property "Description" ""
+			(at 62.23 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3013231"
 			(at 62.23 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -7173,15 +7365,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f178b4a-a9f0-4298-96b0-d391af9487d4")
+			(uuid "3690334a-e4cb-4b5c-bf00-30356cb32abd")
 		)
 		(pin "2"
-			(uuid "96008539-84c5-4451-ba9d-244745c9c0f8")
+			(uuid "af761c32-909a-4803-bbae-b1a626f0f536")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
-					(reference "R20")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -7243,7 +7435,18 @@
 				)
 			)
 		)
-		(property "Description" "C53084449"
+		(property "Description" ""
+			(at 233.68 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C53084449"
 			(at 233.68 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7255,10 +7458,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "48a6b383-52e7-4d44-a84f-48eb3f35bb89")
+			(uuid "e20e83f2-2af1-4534-ad72-ea4e6f701c1d")
 		)
 		(pin "2"
-			(uuid "60cb2886-4b35-4246-be1b-0784c558b7cc")
+			(uuid "f9dc32f2-ff59-4155-bdcb-3a3e84ab3441")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7322,7 +7525,18 @@
 				)
 			)
 		)
-		(property "Description" "C23078"
+		(property "Description" ""
+			(at 255.27 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23078"
 			(at 255.27 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -7334,21 +7548,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1fe46f96-4d59-4334-8c45-e13066799075")
+			(uuid "590e5fb8-e8af-451f-9fd6-b28fc989a6dd")
 		)
 		(pin "2"
-			(uuid "7411b335-54a7-4341-934b-7ab9866e362e")
+			(uuid "6f0be901-b8c9-4573-a201-0b31dab78608")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "R14")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -7407,7 +7615,18 @@
 				)
 			)
 		)
-		(property "Description" "C527036"
+		(property "Description" ""
+			(at 62.23 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C527036"
 			(at 62.23 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7419,10 +7638,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "53a129f3-42b2-4ee8-83d8-ae2c63aa508f")
+			(uuid "04c68759-c2b9-466e-ae7e-636625663bcf")
 		)
 		(pin "2"
-			(uuid "a2aed20a-acc8-4f39-8eb5-b0c80725100e")
+			(uuid "56fff24d-f231-4aad-9d31-bc05508ddc58")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7500,7 +7719,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7445c5bc-40a0-4e43-a1c7-997e59b01549")
+			(uuid "cab54863-00e8-4dd0-b86b-27c171584607")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7565,7 +7784,18 @@
 				)
 			)
 		)
-		(property "Description" "C23182"
+		(property "Description" ""
+			(at 261.62 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23182"
 			(at 261.62 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -7577,21 +7807,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "d241394a-a5de-4338-8cff-80100397487a")
+			(uuid "7c221d7d-616b-44b6-b8fc-0cfc6f8d1389")
 		)
 		(pin "2"
-			(uuid "620c4341-8209-4503-a143-fc5eb764d3c5")
+			(uuid "f2308d3a-8837-40db-8862-dfb3fa535ea1")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "R16")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "R18")
 					(unit 1)
 				)
 			)
@@ -7653,7 +7877,18 @@
 				)
 			)
 		)
-		(property "Description" "C107038"
+		(property "Description" ""
+			(at 270.51 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107038"
 			(at 270.51 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -7665,21 +7900,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "c505163a-33b9-403a-9bee-4fd6009b6310")
+			(uuid "738b9a11-503e-48cf-a879-cbd6c0b77f2a")
 		)
 		(pin "2"
-			(uuid "08a4791c-a512-4b40-ab7a-7e5212c52395")
+			(uuid "98c13e78-f413-4960-b93a-bc95ea855dd3")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "C10")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "C5")
 					(unit 1)
 				)
 			)
@@ -7752,18 +7981,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "db8a8803-9616-4199-ac2b-d63e5d4e4094")
+			(uuid "08aa9e2a-b599-4ab8-b0e3-3d3adb58535c")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "#PWR036")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -7836,7 +8059,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f17d4da-123b-4952-b313-c9cc43d7ad8a")
+			(uuid "0383b6d6-8f1d-417c-bcee-171c08be8d28")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7913,14 +8136,25 @@
 				)
 			)
 		)
+		(property "LCSC" "C36382904"
+			(at 44.45 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
-			(uuid "993a3940-194a-46c9-9e7d-d0e7789d8414")
+			(uuid "f6157a69-73b5-4d2b-a344-51b879708e92")
 		)
 		(pin "3"
-			(uuid "59834205-51cb-414d-aa96-382fa56215b9")
+			(uuid "64382a11-e30a-47db-9e30-a730a0321dd2")
 		)
 		(pin "2"
-			(uuid "5b80985f-598a-4814-bc05-bc6a6a89c1e3")
+			(uuid "9b6cabfe-82f2-458a-a20f-8dd9495932a6")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -7998,7 +8232,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a1e53a0-0333-40f1-816f-f17741c16b6e")
+			(uuid "57340d28-e431-44c8-a02d-efcfbd6a1f02")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -8077,7 +8311,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ca095a69-076e-4bb2-ab75-85b800785768")
+			(uuid "7ab1caf1-7eac-48a3-8361-78cdb0fdfc13")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -8155,18 +8389,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fd328a6d-4799-4c41-9ace-1f5b7da6d198")
+			(uuid "6c86ca4f-5f23-48b6-bf21-7fe3f5d3ad2a")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "#PWR038")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -8225,7 +8453,18 @@
 				)
 			)
 		)
-		(property "Description" "C22868"
+		(property "Description" ""
+			(at 237.49 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22868"
 			(at 237.49 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8237,21 +8476,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "99e078ed-1c27-424a-9de7-8786c475c4c8")
+			(uuid "824366c2-5786-437f-9677-3fc24a08ed7b")
 		)
 		(pin "2"
-			(uuid "7ce75582-807d-4c58-b8b8-57cf7a329f5a")
+			(uuid "a00226a5-0086-4bc9-97f9-67c837ece634")
 		)
 		(instances
 			(project "Oscyloskop"
 				(path "/5171aaad-a19a-4a70-b48e-9c7c4171723c/b937a69b-7247-4cee-97f4-870d6865de07"
 					(reference "R13")
-					(unit 1)
-				)
-			)
-			(project "analog_input"
-				(path "/86f3446d-746a-4c16-a1ee-9c9908e892b4"
-					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -8309,7 +8542,18 @@
 				)
 			)
 		)
-		(property "Description" "C105620"
+		(property "Description" ""
+			(at 181.61 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105620"
 			(at 181.61 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -8321,10 +8565,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c816c6e8-a732-42ba-8341-b571cf385fa2")
+			(uuid "a9c134d1-b4c5-4dec-a3b0-67a1e4a539a6")
 		)
 		(pin "2"
-			(uuid "25cc4a91-0114-40ed-9595-5abab342eb26")
+			(uuid "7e281c95-85db-40c0-9229-cf6fe6b6beaf")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -8390,7 +8634,18 @@
 				)
 			)
 		)
-		(property "Description" "C3273397"
+		(property "Description" ""
+			(at 91.44 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3273397"
 			(at 91.44 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8402,10 +8657,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e1a2d56-c3a3-473b-8751-2226b1a83561")
+			(uuid "27e2d36b-2be0-48c7-98cf-94071f037b1d")
 		)
 		(pin "2"
-			(uuid "08800e54-12d4-4d70-be54-54558a4f67b5")
+			(uuid "1c21eeed-75bc-40d1-9a5f-8ea2e45a0232")
 		)
 		(instances
 			(project "Oscyloskop"
@@ -8469,7 +8724,18 @@
 				)
 			)
 		)
-		(property "Description" "C2894187"
+		(property "Description" ""
+			(at 115.57 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2894187"
 			(at 115.57 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8481,10 +8747,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "aaa06a24-9b21-495f-8917-72af0ebbc55a")
+			(uuid "cd3bf4dd-15ad-4364-b86f-d62a0aeb54b4")
 		)
 		(pin "2"
-			(uuid "e0c668d0-a035-4f16-804e-d55ea087e5cd")
+			(uuid "2d3adaf0-7ce4-4f98-b4cd-48b5339ee07c")
 		)
 		(instances
 			(project "Oscyloskop"

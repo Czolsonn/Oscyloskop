@@ -192,6 +192,7 @@ int acq_n(void) { return n_cur; }
 uint32_t acq_fs_hz(void) { return fs_cur; }
 uint32_t acq_ovs(void) { return ovs_cur; }
 uint32_t acq_half_cycles(void) { return half_cyc; }
+float *acq_scratch(int which) { return which ? (float *)raw12 : (float *)raw34; }
 
 int32_t acq_find_trigger(const uint16_t *d, int32_t from, int32_t to,
                          uint16_t level, uint16_t hyst, int edge)

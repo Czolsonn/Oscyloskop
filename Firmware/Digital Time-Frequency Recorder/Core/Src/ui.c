@@ -36,8 +36,8 @@ static const pin_t enc_pins[] = {
     { X_B_GPIO_Port, X_B_Pin }, { Y_A_GPIO_Port, Y_A_Pin }, { Y_B_GPIO_Port, Y_B_Pin },
 };
 
-static uint8_t  stable[NBTN], cnt[NBTN], idle_b1, long_fired;
-static uint32_t t_scan, t_run_down;
+static uint8_t  stable[NBTN], cnt[NBTN], idle_b1, long_fired, long_auto;
+static uint32_t t_scan, t_run_down, t_auto_down;
 static uint16_t t_last, x_last;
 static int32_t  t_acc, x_acc, y_used;
 static volatile int32_t y_cnt;
@@ -106,7 +106,7 @@ static void on_press(int i)
     switch (i) {
     case B_CH1: case B_CH2: case B_CH3: case B_CH4:
         snprintf(s, sizeof s, "CHBTN %d", i - B_CH1 + 1); push(s); break;
-    case B_AUTO:  push("MODE T"); break;
+    case B_AUTO:  t_auto_down = HAL_GetTick(); long_auto = 0; break;  /* decyzja przy puszczeniu */
     case B_TPUSH: push("TPUSH"); break;
     case B_XPUSH: push("XPUSH"); break;
     case B_YPUSH: push("YPUSH"); break;
@@ -143,6 +143,11 @@ int ui_poll(char *cmd, int max)
             stable[i] = p;
             if (p) on_press(i);
             else if (i == B_RUN && !long_fired) push("RUNBTN");          /* krótkie wciśnięcie */
+            else if (i == B_AUTO && !long_auto) push("MODE T");          /* krótkie: AUTO <-> NORM */
+        }
+        if (stable[B_AUTO] && !long_auto && HAL_GetTick() - t_auto_down >= LONG_MS) {
+            long_auto = 1;
+            push("VIEW T");                                            /* długie: czas <-> FFT */
         }
         if (stable[B_RUN] && !long_fired && HAL_GetTick() - t_run_down >= LONG_MS) {
             long_fired = 1;

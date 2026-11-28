@@ -1,0 +1,14 @@
+* VMID buffer loop gain, variant C
+.include "C:\Users\polus\OneDrive\Pulpit\Projekty\Oscyloskop\Symulacje\sboc018c\OPA354-PSpiceFiles\SCHEMATIC1\TransientSimulation\OPA354.lib"
+V5 vp 0 5
+Vin inp 0 1.625
+X1 inp inm vp 0 out OPA354
+Vt inm out AC 1
+R33 out n19 1
+C19 n19 0 10u
+C29 out 0 100n
+Iload out 0 0
+.options noopiter gminsteps=0 abstol=1e-10 reltol=0.003 vntol=1e-5
+.nodeset V(out)=1.625 V(inm)=1.625 V(n19)=1.625
+.ac dec 50 10 1G
+.end

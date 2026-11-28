@@ -34,6 +34,9 @@ uint32_t    acq_half_cycles(void);        /* cykle 156 MHz na n/2 próbek (DWT, 
 /* Napięcie z PC0 (V_BAT przez dzielnik 100k/33k): konwersja wstrzykiwana ADC1, średnia z 8.
  * Tylko między blokami (!acq_busy()); zwraca kod 0..4095 albo -1, gdy ADC zajęty. */
 int         acq_read_vbat(void);
+/* Bufory robocze (2 x 16 kB = 2 x 4096 floatów): surowe bufory DMA, wolne między blokami
+ * (dane są już rozdzielone do acq_ch). Ważne tylko gdy !acq_busy() - np. dla FFT. */
+float      *acq_scratch(int which);
 
 /* Wyzwolenie: pierwsze zbocze (edge 0 = narastające, 1 = opadające) przez `level` z histerezą `hyst`
  * w zakresie indeksów [from, to). Zwraca indeks pierwszej próbki za progiem albo -1. */

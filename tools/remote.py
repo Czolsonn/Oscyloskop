@@ -71,6 +71,7 @@ class Remote(tk.Tk):
         ttk.Button(r, text="RUN/STOP", command=lambda: self.send("RUNBTN")).pack(side="left", padx=6)
         ttk.Button(r, text="RUN/STOP długo (SINGLE)", command=lambda: self.send("SINGLE")).pack(side="left")
         ttk.Button(r, text="AUTO", command=lambda: self.send("MODE T")).pack(side="left", padx=6)
+        ttk.Button(r, text="AUTO długo (czas ↔ FFT)", command=lambda: self.send("VIEW T")).pack(side="left")
         r = ttk.Frame(f); r.pack(fill="x")
         self._enc(r, "T", "Enkoder T (Trigger)", "obrót: poziom wyzwalania\nwciśnięcie: menu\nw menu: wybór / zmiana")
         self._enc(r, "X", "Enkoder X (oś czasu)", "obrót: T/dz albo pozycja\nwciśnięcie: przełącz")
@@ -231,6 +232,11 @@ class Remote(tk.Tk):
                 f"   skala: {'pin ADC' if st.get('scale') == 'ADC' else 'wejście BNC'}"
                 f"   pomiary: {'CH' + st.get('meas') if st.get('meas', '0') != '0' else 'wył.'}"
                 f"   bateria: {(str(round(int(st.get('vbat', '-1')) / 1000, 2)) + ' V, ' + st.get('bat', '?') + ' %') if int(st.get('bat', '-1')) >= 0 else 'brak (USB)'}"))
+            if st.get("view") == "FFT":
+                self.l_info.config(text=self.l_info.cget("text") + (
+                    f"\nFFT: okno {st.get('fwin', '?')}   pik {float(st.get('fpk', '0'))/1000:.3f} kHz"
+                    f"  {int(st.get('fpkdb', '0'))/10:+.1f} dBV   odniesienie {st.get('fref', '?')} dBV,"
+                    f" {st.get('fdb', '?')} dB/dz   czas obliczeń {st.get('fftus', '?')} us"))
             self.v_adc.set(st.get("scale") == "ADC")
             self.v_cal1k.set(st.get("cal1k", "1") == "1")
             on = st.get("on", "0000")

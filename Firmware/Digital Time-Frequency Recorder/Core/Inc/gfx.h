@@ -29,7 +29,7 @@ extern trace_t gfx_tr[NCH];
 
 /* Ramki z tekstem rysowane NA polu przebiegów (menu, pomiary) - renderowane w paskach,
  * więc nie migają. Wiersz tekstu = 10 px, znak = 6 px. hl = numer podświetlonego wiersza (-1 brak). */
-#define OV_LINES 16
+#define OV_LINES 18
 #define OV_CHARS 20
 typedef struct {
     uint8_t  on;

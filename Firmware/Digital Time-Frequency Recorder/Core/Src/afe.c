@@ -14,7 +14,7 @@
 const float afe_gain_in2adc[AFE_NG] = { 0.04737f, 0.09455f, 0.2348f, 0.4630f };
 const char *const afe_gain_name[AFE_NG] = { "1", "2", "5", "10" };
 
-static uint8_t gain[4], dc[4], pending;
+static uint8_t gain[4], dc[4], pending, last_byte;
 
 static GPIO_TypeDef *const dc_port[4] = { DCAC_CH1_GPIO_Port, DCAC_CH2_GPIO_Port, DCAC_CH3_GPIO_Port, DCAC_CH4_GPIO_Port };
 static const uint16_t      dc_pin[4]  = { DCAC_CH1_Pin, DCAC_CH2_Pin, DCAC_CH3_Pin, DCAC_CH4_Pin };
@@ -35,10 +35,12 @@ void afe_set_dc(int ch, int d)
 int afe_gain(int ch) { return gain[ch]; }
 int afe_dc(int ch) { return dc[ch]; }
 int afe_pending(void) { return pending; }
+uint8_t afe_byte(void) { return last_byte; }
 
 void afe_flush(void)
 {
     uint8_t b = (uint8_t)(gain[0] | gain[1] << 2 | gain[2] << 4 | gain[3] << 6);
+    last_byte = b;
 
     while (SPI1->SR & SPI_SR_BSY) { }
     uint32_t cr1 = SPI1->CR1;
